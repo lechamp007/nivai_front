@@ -1,0 +1,112 @@
+#inicio {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+}
+
+.inicio__luces {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.inicio__luces::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -5svh;
+  inset-inline-start: 50%;
+  inline-size: min(92%, 110svh);
+  block-size: 48svh;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse closest-side, var(--color-light-core), var(--color-light-edge));
+  opacity: 0.42;
+}
+
+.inicio__haz {
+  --haz-ancho: clamp(1.25rem, 5.5vw, 4rem);
+  --haz-largo: 48svh;
+  --haz-desenfoque: clamp(0.25rem, 0.8vw, 0.55rem);
+
+  position: absolute;
+  inset-block-start: 9svh;
+  inset-inline-start: calc(50% + var(--haz-distancia, 0rem));
+  inline-size: var(--haz-ancho);
+  block-size: var(--haz-largo);
+  translate: -50% -50%;
+  rotate: var(--haz-angulo, 0deg);
+  background: radial-gradient(ellipse closest-side, var(--color-light-core), var(--color-light-edge));
+  filter: blur(var(--haz-desenfoque));
+  opacity: var(--haz-opacidad, 0.64);
+}
+
+.inicio__haz--interior-izquierdo {
+  --haz-distancia: max(-15vw, -14svh);
+  --haz-angulo: 17deg;
+}
+
+.inicio__haz--interior-derecho {
+  --haz-distancia: min(15vw, 14svh);
+  --haz-angulo: -21deg;
+}
+
+.inicio__haz--exterior-izquierdo,
+.inicio__haz--exterior-derecho {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .inicio__haz {
+    --haz-ancho: clamp(3.5rem, 10svh, 7.5rem);
+    --haz-largo: min(65svh, 67vw);
+    --haz-desenfoque: clamp(0.75rem, 1.45svh, 1.4rem);
+
+    inset-block-start: 10svh;
+  }
+
+  .inicio__haz::before {
+    content: "";
+    position: absolute;
+    inset: 0 -22%;
+    background:
+      radial-gradient(ellipse 23% 28% at var(--haz-flanco, 37%) 38%, var(--color-light-core), var(--color-light-edge)),
+      radial-gradient(ellipse 20% 24% at calc(100% - var(--haz-flanco, 37%)) 60%, var(--color-light-core), var(--color-light-edge));
+    opacity: 0.36;
+  }
+
+  .inicio__haz--interior-izquierdo {
+    --haz-ancho: clamp(3rem, 8svh, 6rem);
+    --haz-distancia: max(-18svh, -18vw);
+    --haz-angulo: 20deg;
+    --haz-flanco: 62%;
+  }
+
+  .inicio__haz--interior-derecho {
+    --haz-ancho: clamp(3.75rem, 11svh, 8rem);
+    --haz-distancia: min(16svh, 16vw);
+    --haz-angulo: -25deg;
+    --haz-opacidad: 0.72;
+  }
+
+  .inicio__haz--exterior-izquierdo,
+  .inicio__haz--exterior-derecho {
+    --haz-largo: calc(2 * hypot(18vw, 27svh));
+
+    display: block;
+  }
+
+  .inicio__haz--exterior-izquierdo {
+    --haz-distancia: -21vw;
+    --haz-angulo: atan2(18vw, 27svh);
+    --haz-opacidad: 0.68;
+  }
+
+  .inicio__haz--exterior-derecho {
+    --haz-ancho: clamp(3.75rem, 11svh, 8rem);
+    --haz-distancia: 21vw;
+    --haz-angulo: atan2(-18vw, 27svh);
+    --haz-flanco: 60%;
+    --haz-opacidad: 0.48;
+  }
+}
