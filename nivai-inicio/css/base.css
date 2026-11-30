@@ -1,0 +1,48 @@
+:root {
+  --color-text-menu: #FAFAFF;
+  --color-bg: #01040D;
+  --color-light-core: rgb(33 69 255 / 0.56);
+  --color-light-edge: rgb(0 15 102 / 0);
+  --color-dot-doorbi: transparent;
+  --color-dot-aural: transparent;
+  --font-title: "bc-civitas-inktrap", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-menu: clamp(0.875rem, 0.8rem + 0.3vw, 1.125rem);
+  --space-inline: clamp(0.75rem, 2vw, 2rem);
+  --space-menu: clamp(0.5rem, 1.5vw, 1.5rem);
+  --size-logo: clamp(1.75rem, 4vw, 3.5rem);
+  --size-header: 5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h2,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-menu);
+  font: 400 var(--font-size-body) / 1.5 var(--font-body);
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+main > section {
+  min-block-size: 100svh;
+  padding: var(--size-header) var(--space-inline) 0;
+}
