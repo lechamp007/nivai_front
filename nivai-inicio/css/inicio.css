@@ -2,6 +2,25 @@
   position: relative;
   isolation: isolate;
   min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.inicio__titulo {
+  align-self: center;
+  margin: 0;
+  color: var(--color-title);
+  font-family: var(--font-title);
+  /* Las letras de BC Civitas Inktrap 600 ocupan aproximadamente el 73% del cuerpo. */
+  font-size: min(clamp(23.64vw, 6rem + 10vw, 34.55vw), 35svh);
+  font-weight: 600;
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inicio__reserva {
+  block-size: 18svh;
 }
 
 .inicio__luces {

@@ -1,18 +1,19 @@
 # Proyecto: página NIVAI (one-page, solo visualización)
-
+ 
 ## Qué es
 Una página estática de una sola URL con 4 secciones en el mismo documento:
 `#inicio`, `#nosotros`, `#proyectos`, `#contacto`.
 Por ahora solo se construye **Inicio**. Otra persona construye **Nosotros**.
 No tocar archivos de otras secciones.
-
+ 
 ## Referencia visual
 La imagen `referencia-inicio.png` es la meta. Fondo casi negro, haces de luz azul
 arriba, logo "N" arriba a la izquierda, menú centrado, "NIVAI" gigante en blanco
-y abajo "DOORBI." y "AURAL." como texto (NO son logos, son nombres ficticios)
-separados por una línea vertical. El punto final de cada nombre tiene color
-propio (amarillo en Doorbi, azul en Aural).
-
+y abajo, en la referencia, dos nombres de proyectos separados por una línea vertical
+(Doorbi y Aural). Esos proyectos TODAVÍA NO EXISTEN: no escribir sus nombres. En su
+lugar va un bloque "Próximamente" en esa misma zona. Cuando existan, se reemplazará por
+sus logos como imágenes, dentro de la misma lista, separados por la línea vertical.
+ 
 ## Colores (usar solo como variables en `:root`)
 - `--color-text-menu: #FAFAFF;` texto del menú.
 - Luces del fondo: degradado **radial** con dos paradas:
@@ -22,9 +23,7 @@ propio (amarillo en Doorbi, azul en Aural).
   elipses de ese degradado (rotadas, con `filter: blur()` moderado), no con imágenes.
   Cuidar el rendimiento en celular: pocos elementos y blur no excesivo.
 - `--color-bg: #01040D;` fondo de toda la página.
-- Pendientes (NO inventar, dejar la variable con un valor temporal y avisarme):
-  `--color-dot-doorbi` (punto amarillo), `--color-dot-aural` (punto azul).
-
+- Los colores de los puntos de Doorbi y Aural ya no aplican (esos proyectos no existen aún).
 ## Layout y tamaño (referencia: spacex.com)
 - No hay un ancho de diseño fijo. La página se adapta al tamaño real de la pantalla.
 - En portátil, cada sección llena toda la pantalla: `min-height: 100svh`
@@ -36,14 +35,12 @@ propio (amarillo en Doorbi, azul en Aural).
 - En celular el título NIVAI se reduce pero sigue siendo el protagonista, y Doorbi/Aural
   se acomodan sin amontonarse ni salirse de la pantalla.
 - Sin scroll horizontal en ningún tamaño.
-
 ## Tecnología
 - Solo HTML + CSS + JavaScript vanilla. Sin frameworks ni librerías.
 - Trabajar únicamente dentro de esta carpeta. Ignorar `package.json`, `vite.config.ts`,
   `yarn.lock` y `.gitignore` de la carpeta superior: no instalar dependencias, no ejecutar
   `yarn` ni `npm`, no usar Vite. La página se abre directamente con `index.html`.
 - Sin dependencias externas salvo las dos fuentes de abajo.
-
 ## Tipografía (no cambiar)
 - Título "NIVAI": fuente de Adobe Fonts `"bc-civitas-inktrap", sans-serif`, peso 600.
   Se carga con `<link rel="stylesheet" href="https://use.typekit.net/pmm8myu.css">`
@@ -54,7 +51,6 @@ propio (amarillo en Doorbi, azul en Aural).
 - El tamaño del título NO es fijo: usar `clamp()` para que sea gigante en escritorio
   y se reduzca bien en celular.
 - Si una fuente no carga, el `sans-serif` de respaldo no debe romper el diseño.
-
 ## Estructura
 ```
 index.html
@@ -69,7 +65,7 @@ assets/
   logo-nivai.png  (fondo transparente; usarlo con width y height definidos
                    y alt="NIVAI" para evitar saltos de diseño al cargar)
 ```
-
+ 
 ## Trabajo en equipo (quién edita qué)
 - Un solo `index.html`. Cada sección es un bloque `<section id="...">` con un comentario
   que dice quién es el dueño. No crear un HTML aparte por sección.
@@ -82,7 +78,6 @@ assets/
 - Ramas: `inicio` para JP y `nosotros` para mi amigo. No trabajar directo en `main`.
 - El primer commit crea el `index.html` con las 4 secciones vacías y sus archivos CSS vacíos,
   para que los dos partan de la misma base.
-
 ## Menú (comportamiento obligatorio)
 - Fijo arriba (`position: fixed`), siempre visible al hacer scroll.
 - Al tocar un enlace, la página se desplaza con animación suave hasta la sección
@@ -104,7 +99,6 @@ assets/
 - Respetar `prefers-reduced-motion`: sin animación si el usuario la desactiva.
 - Cada sección ocupa al menos el alto de la pantalla (`min-height: 100svh`).
 - En celular el menú debe seguir siendo usable (puede reducirse o pasar a menú hamburguesa).
-
 ## Reglas de código
 - Variables CSS para colores, espacios y tamaños (`:root`). Nada de colores sueltos.
 - Nombres de clases claros y consistentes (BEM sencillo: `.hero__title`).
@@ -115,10 +109,10 @@ assets/
   `aria-current="true"` en el enlace activo.
 - Sin código duplicado, sin `!important`, sin estilos en línea, sin comentarios inútiles.
 - No agregar nada que no se pida.
-
 ## Cómo trabajar
 1. Un paso a la vez; esperar mi revisión antes del siguiente.
 2. Al terminar cada paso, revisar en celular (390x844), tablet (768x1024) y portátil
    (1366x768, 1440x900 y 1920x1080) y comparar con la referencia.
 3. Explicar en 3 líneas qué cambió y en qué archivos.
 4. Si algo no está claro, preguntar antes de inventar.
+ 
