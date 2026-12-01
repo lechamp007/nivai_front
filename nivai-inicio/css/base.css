@@ -4,8 +4,7 @@
   --color-bg: #01040D;
   --color-light-core: rgb(33 69 255 / 0.56);
   --color-light-edge: rgb(0 15 102 / 0);
-  --color-dot-doorbi: transparent;
-  --color-dot-aural: transparent;
+  --color-projects-dot: #2145FF;
   --font-title: "bc-civitas-inktrap", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);

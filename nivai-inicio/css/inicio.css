@@ -19,8 +19,87 @@
   white-space: nowrap;
 }
 
-.inicio__reserva {
+.inicio__proyectos {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
   block-size: 18svh;
+}
+
+.inicio__proyectos::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: min(100%, 44rem);
+  block-size: min(100%, 10rem);
+  translate: -50% 0;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--color-light-core), var(--color-light-edge));
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.inicio__aviso {
+  margin: 0;
+  padding: clamp(0.55rem, 1vw, 0.7rem) clamp(1.25rem, 2.6vw + 0.125em, 2.0625rem);
+  border: 1px solid var(--color-light-core);
+  border-radius: 100vmax;
+  background-color: color-mix(in srgb, var(--color-bg) 96%, var(--color-projects-dot));
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--color-light-core) 50%, transparent);
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.inicio__aviso-texto {
+  display: block;
+  padding-inline-start: 0.25em;
+  letter-spacing: 0.25em;
+  color: var(--color-text-menu);
+  filter: drop-shadow(0 0 0.22rem var(--color-light-core));
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .inicio__aviso-texto {
+    --aviso-texto-tenue: color-mix(in srgb, var(--color-text-menu) 50%, transparent);
+    --aviso-texto-destello: color-mix(in srgb, var(--color-text-menu) 88%, var(--color-light-core));
+
+    color: transparent;
+    background-image: linear-gradient(
+      to right,
+      var(--aviso-texto-tenue) 42%,
+      var(--aviso-texto-destello) 50%,
+      var(--aviso-texto-tenue) 58%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: inicio-destello 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .inicio__aviso-texto {
+      animation: none;
+      background-image: none;
+      color: color-mix(in srgb, var(--color-text-menu) 76%, transparent);
+    }
+  }
+}
+
+@keyframes inicio-destello {
+  from {
+    background-position: 100% 50%;
+  }
+
+  62.5%,
+  to {
+    background-position: 0% 50%;
+  }
 }
 
 .inicio__luces {
