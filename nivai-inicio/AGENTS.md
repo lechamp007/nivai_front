@@ -3,11 +3,11 @@
 ## Qué es
 Una página estática de una sola URL con 4 secciones en el mismo documento:
 `#inicio`, `#nosotros`, `#proyectos`, `#contacto`.
-Por ahora solo se construye **Inicio**. Otra persona construye **Nosotros**.
+**Inicio** y **Contacto** tienen estilos propios. Otra persona construye **Nosotros**.
 No tocar archivos de otras secciones.
  
 ## Referencia visual
-La imagen `referencia-inicio.png` es la meta. Fondo casi negro, haces de luz azul
+La imagen `secciones/inicio/referencia-inicio.png` es la referencia de **Inicio**. Fondo casi negro, haces de luz azul
 arriba, logo "N" arriba a la izquierda, menú centrado, "NIVAI" gigante en blanco
 y abajo, en la referencia, dos nombres de proyectos separados por una línea vertical
 (Doorbi y Aural). Esos proyectos TODAVÍA NO EXISTEN: no escribir sus nombres. En su
@@ -52,29 +52,37 @@ sus logos como imágenes, dentro de la misma lista, separados por la línea vert
   y se reduzca bien en celular.
 - Si una fuente no carga, el `sans-serif` de respaldo no debe romper el diseño.
 ## Estructura
+
 ```
 index.html
-css/
-  base.css        (variables, reset, tipografía)
-  header.css      (menú fijo)
-  inicio.css
-  nosotros.css    (de mi amigo)
-js/
-  nav.js          (scroll suave + sección activa)
+compartido/
+  estilos-base.css           (variables, reset, tipografía y scroll)
+  estilos-encabezado.css     (logo, menú fijo e indicador activo)
+  navegacion-secciones.js    (scroll y enlace activo)
+secciones/
+  inicio/
+    estilos-inicio.css
+    referencia-inicio.png
+  contacto/
+    estilos-contacto.css
 assets/
-  logo-nivai.png  (fondo transparente; usarlo con width y height definidos
-                   y alt="NIVAI" para evitar saltos de diseño al cargar)
+  logo-nivai.png
 ```
- 
+
+Busca el bloque HTML de cada sección por su id en `index.html`. Los estilos de
+cada sección van en `secciones/<id>/estilos-<id>.css` cuando hagan falta. El logo
+del encabezado tiene fondo transparente y se usa con `width`, `height` y
+`alt="NIVAI"` para evitar saltos al cargar.
+
 ## Trabajo en equipo (quién edita qué)
 - Un solo `index.html`. Cada sección es un bloque `<section id="...">` con un comentario
   que dice quién es el dueño. No crear un HTML aparte por sección.
-- JP (yo): `<section id="inicio">`, `css/inicio.css`, y por ahora también el `<header>`,
-  `css/base.css`, `css/header.css` y `js/nav.js`.
-- Mi amigo: `<section id="nosotros">` y `css/nosotros.css`.
+- JP (yo): los bloques `#inicio` y `#contacto`, sus estilos en `secciones/`,
+  el `<header>` y los archivos de `compartido/`.
+- Mi amigo: `<section id="nosotros">` y sus estilos.
 - Nunca editar el bloque ni el CSS de otra persona.
 - Cada CSS de sección solo estiliza dentro de su sección (`#inicio`, `.inicio__...`).
-  Las variables globales viven solo en `base.css`.
+  Las variables globales viven solo en `compartido/estilos-base.css`.
 - Ramas: `inicio` para JP y `nosotros` para mi amigo. No trabajar directo en `main`.
 - El primer commit crea el `index.html` con las 4 secciones vacías y sus archivos CSS vacíos,
   para que los dos partan de la misma base.

@@ -126,6 +126,10 @@
   --haz-ancho: clamp(1.25rem, 5.5vw, 4rem);
   --haz-largo: 48svh;
   --haz-desenfoque: clamp(0.25rem, 0.8vw, 0.55rem);
+  --haz-opacidad: 0.64;
+  --haz-opacidad-baja: calc(var(--haz-opacidad) * 0.84);
+  --haz-opacidad-alta: calc(var(--haz-opacidad) * 1.18);
+  --haz-animacion: inicio-luz-central;
 
   position: absolute;
   inset-block-start: 9svh;
@@ -136,22 +140,75 @@
   rotate: var(--haz-angulo, 0deg);
   background: radial-gradient(ellipse closest-side, var(--color-light-core), var(--color-light-edge));
   filter: blur(var(--haz-desenfoque));
-  opacity: var(--haz-opacidad, 0.64);
+  opacity: var(--haz-opacidad);
 }
 
 .inicio__haz--interior-izquierdo {
   --haz-distancia: max(-15vw, -14svh);
   --haz-angulo: 17deg;
+  --haz-animacion: inicio-luz-extremo;
 }
 
 .inicio__haz--interior-derecho {
   --haz-distancia: min(15vw, 14svh);
   --haz-angulo: -21deg;
+  --haz-animacion: inicio-luz-extremo;
+}
+
+.inicio__haz--interior-derecho,
+.inicio__haz--exterior-derecho {
+  --haz-desfase: -12s;
 }
 
 .inicio__haz--exterior-izquierdo,
 .inicio__haz--exterior-derecho {
   display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inicio__haz {
+    animation: var(--haz-animacion) 24s ease-in-out var(--haz-desfase, 0s) infinite;
+  }
+}
+
+@keyframes inicio-luz-extremo {
+  0%,
+  100% {
+    opacity: var(--haz-opacidad-alta);
+  }
+
+  50% {
+    opacity: var(--haz-opacidad-baja);
+  }
+}
+
+@keyframes inicio-luz-interior {
+  0%,
+  100% {
+    opacity: var(--haz-opacidad);
+  }
+
+  12.5%,
+  87.5% {
+    opacity: var(--haz-opacidad-alta);
+  }
+
+  50% {
+    opacity: var(--haz-opacidad-baja);
+  }
+}
+
+@keyframes inicio-luz-central {
+  0%,
+  50%,
+  100% {
+    opacity: var(--haz-opacidad-baja);
+  }
+
+  25%,
+  75% {
+    opacity: var(--haz-opacidad-alta);
+  }
 }
 
 @media (min-width: 48rem) {
@@ -177,6 +234,7 @@
     --haz-ancho: clamp(3rem, 8svh, 6rem);
     --haz-distancia: max(-18svh, -18vw);
     --haz-angulo: 20deg;
+    --haz-animacion: inicio-luz-interior;
     --haz-flanco: 62%;
   }
 
@@ -184,12 +242,14 @@
     --haz-ancho: clamp(3.75rem, 11svh, 8rem);
     --haz-distancia: min(16svh, 16vw);
     --haz-angulo: -25deg;
+    --haz-animacion: inicio-luz-interior;
     --haz-opacidad: 0.72;
   }
 
   .inicio__haz--exterior-izquierdo,
   .inicio__haz--exterior-derecho {
     --haz-largo: calc(2 * hypot(18vw, 27svh));
+    --haz-animacion: inicio-luz-extremo;
 
     display: block;
   }
