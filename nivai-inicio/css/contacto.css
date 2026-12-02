@@ -1,0 +1,151 @@
+#contacto {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  overflow: clip;
+  padding-inline: clamp(1.25rem, 7vw, 2.5rem);
+  padding-block-end: clamp(2rem, 18svh, 12rem);
+  background-image: radial-gradient(
+    ellipse 84% 72% at 50% 108%,
+    color-mix(in srgb, var(--color-light-core) 16%, var(--color-light-edge)),
+    var(--color-light-edge) 90%
+  );
+}
+
+#contacto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: -24%;
+  inset-block-end: -54%;
+  block-size: 100%;
+  background-image: radial-gradient(
+    ellipse 42% 50%,
+    color-mix(in srgb, var(--color-light-core) 46%, var(--color-light-edge)),
+    var(--color-light-edge)
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #contacto::before {
+    animation: contacto-luz 24s ease-in-out infinite;
+  }
+}
+
+@keyframes contacto-luz {
+  0%,
+  100% {
+    transform: translateX(-14%);
+  }
+
+  50% {
+    transform: translateX(14%);
+  }
+}
+
+.contacto__contenido {
+  display: grid;
+  gap: clamp(2.25rem, 11svh, 8rem);
+  inline-size: min(100%, 96rem);
+  padding-block-start: clamp(1.5rem, 4svh, 3rem);
+}
+
+.contacto__intro {
+  display: grid;
+  gap: clamp(0.875rem, 2svh, 1.25rem);
+}
+
+.contacto__titulo {
+  color: var(--color-title);
+  font-size: clamp(2.375rem, 8.4vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.contacto__descripcion {
+  max-inline-size: 28ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--color-text-menu) 78%, transparent);
+  line-height: 1.6;
+}
+
+.contacto__franja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.875rem;
+  min-block-size: 3rem;
+  padding-inline: 0.25rem;
+  border-block-start: 1px solid var(--color-light-core);
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+}
+
+.contacto__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625em;
+  min-block-size: 2.75rem;
+  color: var(--color-text-menu);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contacto__usuario {
+  margin-inline-start: auto;
+  color: color-mix(in srgb, var(--color-text-menu) 78%, transparent);
+  user-select: text;
+  cursor: text;
+}
+
+.contacto__instagram:focus-visible {
+  outline: 0.125rem solid var(--color-text-menu);
+  outline-offset: 0.25rem;
+}
+
+@media (min-width: 48rem) {
+  #contacto {
+    padding-inline: clamp(3rem, 9vw, 10rem);
+  }
+
+  .contacto__intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: clamp(0.875rem, 2svh, 1.25rem) clamp(1.5rem, 5vw, 5rem);
+  }
+}
+
+.contacto__icono-instagram {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25em;
+  aspect-ratio: 1;
+  border: 0.1em solid currentColor;
+  border-radius: 0.34em;
+}
+
+.contacto__icono-instagram::before {
+  content: "";
+  inline-size: 55%;
+  aspect-ratio: 1;
+  border: 0.1em solid currentColor;
+  border-radius: 50%;
+}
+
+.contacto__icono-instagram::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 13%;
+  inset-inline-end: 13%;
+  inline-size: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+}
