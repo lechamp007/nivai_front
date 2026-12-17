@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NIVAI</title>
     <link rel="stylesheet" href="https://use.typekit.net/pmm8myu.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="compartido/estilos-base.css">
     <link rel="stylesheet" href="compartido/estilos-encabezado.css">
     <link rel="stylesheet" href="secciones/inicio/estilos-inicio.css">
     <link rel="stylesheet" href="secciones/nosotros/estilos-nosotros.css">
+    <link rel="stylesheet" href="secciones/proyectos/estilos-proyectos.css">
     <link rel="stylesheet" href="secciones/contacto/estilos-contacto.css">
     <script src="compartido/navegacion-secciones.js" defer></script>
   </head>
@@ -43,52 +44,22 @@
         </div>
       </section>
 
-      <!-- Nosotros: Jero -->
+      <!-- Nosotros: responsable de la rama nosotros -->
       <section id="nosotros" aria-labelledby="nosotros-titulo">
-        <div class="nosotros__contenido">
-          <div class="nosotros__intro">
-            <p class="nosotros__eyebrow">El equipo detrás de NIVAI</p>
-            <h2 id="nosotros-titulo" class="nosotros__titulo">Nosotros</h2>
-            <p class="nosotros__descripcion">
-              Creamos proyectos tecnológicos que impulsan la innovación y facilitan la vida de las personas, convirtiendo ideas en soluciones útiles y accesibles.
-            </p>
-          </div>
-
-          <div class="nosotros__equipo" aria-label="Equipo NIVAI" hidden>
-            <article class="nosotros__persona">
-              <span class="nosotros__numero" aria-hidden="true">01</span>
-              <div class="nosotros__persona-contenido">
-                <h3 class="nosotros__nombre">Juan Pablo Arango</h3>
-                <p class="nosotros__rol">Equipo NIVAI</p>
-                <a class="nosotros__enlace" href="equipo.html#juan-pablo-arango">
-                  Conocer su perfil <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="nosotros__persona">
-              <span class="nosotros__numero" aria-hidden="true">02</span>
-              <div class="nosotros__persona-contenido">
-                <h3 class="nosotros__nombre">Jerónimo Roldán</h3>
-                <p class="nosotros__rol">Equipo NIVAI</p>
-                <a class="nosotros__enlace" href="equipo.html#jeronimo-roldan">
-                  Conocer su perfil <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <div class="nosotros__acciones">
-            <a class="nosotros__boton" href="equipo.html">
-              Ver el equipo <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
+        <div class="nosotros__media" aria-hidden="true"></div>
+        <h2 id="nosotros-titulo" class="nosotros__titulo">
+          Creamos tecnología para resolver <span>problemas cotidianos.</span>
+        </h2>
+        <button class="nosotros__boton" type="button" disabled>Ver el equipo <span aria-hidden="true">→</span></button>
       </section>
 
       <!-- Proyectos: responsable por asignar -->
-      <section id="proyectos">
-        <h2>Proyectos</h2>
+      <section id="proyectos" aria-labelledby="proyectos-titulo">
+        <div class="proyectos__contenido">
+          <p class="proyectos__estado">En desarrollo</p>
+          <h2 id="proyectos-titulo" class="proyectos__titulo">Proyectos</h2>
+          <p class="proyectos__descripcion">Publicaremos nuestros proyectos en una próxima actualización.</p>
+        </div>
       </section>
 
       <!-- Contacto: JP -->
@@ -100,12 +71,13 @@
           </div>
 
           <div class="contacto__franja">
-            <a class="contacto__instagram" href="https://www.instagram.com/nivai.co?evlk=amZpNGg4OWV4d3A3"
+            <a class="contacto__enlace" href="https://www.instagram.com/nivai.co?evlk=amZpNGg4OWV4d3A3"
               target="_blank" rel="noopener">
               <span class="contacto__icono-instagram" aria-hidden="true"></span>
               Escríbenos por Instagram
             </a>
-            <span class="contacto__usuario">@nivai.co</span>
+            <a class="contacto__enlace contacto__correo" href="https://mail.google.com/mail/u/0/?to=contactnivai.co%40gmail.com&amp;tf=cm"
+              target="_blank" rel="noopener" draggable="false">contactnivai.co@gmail.com</a>
           </div>
         </div>
       </section>

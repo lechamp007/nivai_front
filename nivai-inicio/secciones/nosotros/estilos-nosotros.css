@@ -2,85 +2,94 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: center;
+  align-content: start;
+  justify-items: center;
+  row-gap: clamp(1.25rem, 4svh, 2.5rem);
   overflow: clip;
+  padding-block: max(calc(var(--size-header) + 1rem), 39svh) clamp(1.5rem, 5svh, 3.5rem);
   padding-inline: clamp(1.25rem, 7vw, 2.5rem);
   background-image: radial-gradient(
-    ellipse 70% 62% at 50% 50%,
-    color-mix(in srgb, var(--color-light-core) 12%, var(--color-light-edge)),
-    var(--color-light-edge) 86%
+    ellipse 70% 62% at 50% 49%,
+    color-mix(in srgb, var(--color-light-core) 15%, var(--color-light-edge)),
+    var(--color-light-edge) 80%
   );
 }
 
-#nosotros::before {
-  content: "";
+.nosotros__media {
   position: absolute;
   z-index: -1;
-  inset: 12% -25% auto;
-  block-size: 52%;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--color-light-core) 28%, var(--color-light-edge)), var(--color-light-edge) 70%);
-  opacity: 0.55;
+  inset: 0 0 auto;
+  block-size: clamp(12rem, 50svh, 36rem);
+  overflow: clip;
+  mask-image: linear-gradient(var(--color-bg) 48%, transparent);
   pointer-events: none;
 }
 
-.nosotros__contenido {
-  display: grid;
-  gap: clamp(2.5rem, 8svh, 6rem);
-  inline-size: min(100%, 96rem);
-  padding-block: clamp(1.5rem, 5svh, 3.5rem);
+.nosotros__media:empty {
+  display: none;
 }
 
-.nosotros__intro {
-  display: grid;
-  gap: clamp(0.75rem, 1.8svh, 1.25rem);
-  max-inline-size: 42rem;
+.nosotros__media::after {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--color-bg) 60%, transparent), transparent 35%);
+  content: "";
 }
 
-.nosotros__eyebrow {
-  margin: 0;
-  color: color-mix(in srgb, var(--color-text-menu) 62%, transparent);
-  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.95rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.nosotros__media > :is(picture, img, video),
+.nosotros__media picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 45%;
 }
 
 .nosotros__titulo {
+  min-inline-size: 0;
+  max-inline-size: 22ch;
   color: var(--color-title);
-  font-size: clamp(3rem, 10vw, 8.5rem);
-  font-weight: 400;
-  line-height: 0.92;
+  font-size: clamp(2.25rem, 6.1vw, 6.25rem);
+  line-height: 0.99;
   letter-spacing: -0.06em;
-  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.nosotros__descripcion {
-  max-inline-size: 34ch;
-  margin: 0;
-  color: color-mix(in srgb, var(--color-text-menu) 78%, transparent);
-  line-height: 1.6;
-}
-
-.nosotros__acciones {
-  margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
+.nosotros__titulo span {
+  color: color-mix(in srgb, var(--color-text-menu) 88%, var(--color-light-core));
 }
 
 .nosotros__boton {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4em;
-  padding: 0.9em 1.25em;
+  justify-content: center;
+  gap: 0.55em;
+  inline-size: fit-content;
+  min-block-size: 2.75rem;
+  padding: 0.85em 1.25em;
   border: 1px solid var(--color-light-core);
-  border-radius: 999px;
+  border-radius: 100vmax;
+  background-color: var(--color-bg);
   color: var(--color-text-menu);
-  font-size: 0.9em;
-  text-decoration: none;
-  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+  font: inherit;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  line-height: 1.15;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 
-.nosotros__boton:hover {
+.nosotros__boton:active {
   border-color: var(--color-text-menu);
   background-color: var(--color-text-menu);
   color: var(--color-bg);
+}
+
+@media (hover: hover) {
+  .nosotros__boton:hover {
+    border-color: var(--color-text-menu);
+    background-color: var(--color-text-menu);
+    color: var(--color-bg);
+  }
 }
 
 .nosotros__boton:focus-visible {
@@ -88,84 +97,14 @@
   outline-offset: 0.25rem;
 }
 
-.nosotros__equipo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-block-start: 1px solid var(--color-light-core);
-}
-
-.nosotros__persona {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 2.5rem);
-  min-block-size: clamp(11rem, 22svh, 15rem);
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.25rem, 2vw, 1.5rem);
-}
-
-.nosotros__persona + .nosotros__persona {
-  border-inline-start: 1px solid var(--color-light-core);
-}
-
-.nosotros__numero {
-  color: var(--color-light-core);
-  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.95rem);
-  letter-spacing: 0.08em;
-}
-
-.nosotros__persona-contenido {
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-}
-
-.nosotros__nombre {
-  color: var(--color-title);
-  font-size: clamp(1.3rem, 2.5vw, 2.35rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-}
-
-.nosotros__rol {
-  margin: 0;
-  color: color-mix(in srgb, var(--color-text-menu) 62%, transparent);
-  font-size: 0.9em;
-}
-
-.nosotros__enlace {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  inline-size: fit-content;
-  margin-block-start: 1rem;
-  color: var(--color-text-menu);
-  font-size: 0.9em;
-  text-decoration: none;
-  transition: color 250ms ease;
-}
-
-.nosotros__enlace:hover {
-  color: var(--color-light-core);
-}
-
-.nosotros__enlace:focus-visible {
-  outline: 0.125rem solid var(--color-text-menu);
-  outline-offset: 0.25rem;
-}
-
-@media (max-width: 36rem) {
-  .nosotros__equipo {
-    grid-template-columns: 1fr;
-  }
-
-  .nosotros__persona + .nosotros__persona {
-    border-block-start: 1px solid var(--color-light-core);
-    border-inline-start: 0;
+@media (max-height: 600px) and (min-width: 48rem) {
+  #nosotros {
+    padding-block-start: max(calc(var(--size-header) + 1rem), 31svh);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nosotros__enlace {
+  .nosotros__boton {
     transition: none;
   }
 }

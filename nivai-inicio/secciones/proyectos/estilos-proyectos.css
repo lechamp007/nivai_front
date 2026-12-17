@@ -1,0 +1,122 @@
+#proyectos {
+  --proyectos-altura-horizonte: 84%;
+  --proyectos-radio-horizonte: 24%;
+  --proyectos-azul-horizonte: rgb(from var(--color-light-core) calc(r * 0.6) calc(g + 8) b / 1);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding-block-end: clamp(1.5rem, 3svh, 4rem);
+  background-color: var(--color-bg);
+}
+
+#proyectos::before,
+#proyectos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#proyectos::before {
+  z-index: -2;
+  background-image:
+    radial-gradient(
+      ellipse 34% 10% at 50% var(--proyectos-altura-horizonte),
+      color-mix(in srgb, var(--proyectos-azul-horizonte) 30%, var(--color-light-edge)),
+      var(--color-light-edge)
+    ),
+    radial-gradient(
+      ellipse 67% 23% at 50% 83%,
+      color-mix(in srgb, var(--proyectos-azul-horizonte) 16%, var(--color-light-edge)),
+      var(--color-light-edge)
+    );
+  opacity: 0.9;
+}
+
+#proyectos::after {
+  z-index: -1;
+  background-image: radial-gradient(
+    ellipse 78% var(--proyectos-radio-horizonte) at 50%
+      calc(var(--proyectos-altura-horizonte) + var(--proyectos-radio-horizonte)),
+    var(--color-light-edge) 76%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 9%, var(--color-light-edge)) 82%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 20%, var(--color-light-edge)) 88%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 54%, var(--color-light-edge)) 95%,
+    var(--proyectos-azul-horizonte) 98.5%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 74%, var(--color-text-menu)) 100%,
+    var(--proyectos-azul-horizonte) 103%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 48%, var(--color-light-edge)) 112%,
+    color-mix(in srgb, var(--proyectos-azul-horizonte) 18%, var(--color-light-edge)) 124%,
+    var(--color-light-edge) 140%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-bg) 20%, transparent),
+    color-mix(in srgb, var(--color-bg) 55%, transparent) 15%,
+    color-mix(in srgb, var(--color-bg) 93%, transparent) 30%,
+    var(--color-bg) 40% 60%,
+    color-mix(in srgb, var(--color-bg) 93%, transparent) 70%,
+    color-mix(in srgb, var(--color-bg) 55%, transparent) 85%,
+    color-mix(in srgb, var(--color-bg) 20%, transparent)
+  );
+}
+
+@media (orientation: portrait) {
+  #proyectos {
+    --proyectos-radio-horizonte: 15%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #proyectos::before {
+    animation: proyectos-horizonte 18s ease-in-out infinite;
+  }
+}
+
+@keyframes proyectos-horizonte {
+  0%, 100% {
+    opacity: 0.78;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.proyectos__contenido {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.875rem, 2.5svh, 1.5rem);
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.proyectos__estado {
+  margin: 0;
+  padding: 0.45em 1.15em;
+  border: 1px solid var(--color-light-core);
+  border-radius: 100vmax;
+  background-color: color-mix(in srgb, var(--color-bg) 88%, var(--color-light-core));
+  font-size: clamp(0.75rem, 1vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.proyectos__titulo {
+  color: var(--color-title);
+  font-size: clamp(2.375rem, 8vw, 9.6rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.proyectos__descripcion {
+  max-inline-size: 36ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.34vw, 1.5rem);
+  color: color-mix(in srgb, var(--color-text-menu) 82%, transparent);
+}

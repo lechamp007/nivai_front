@@ -6,7 +6,7 @@
   --color-light-edge: rgb(0 15 102 / 0);
   --color-projects-dot: #2145FF;
   --font-title: "bc-civitas-inktrap", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
   --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --font-size-menu: clamp(0.875rem, 0.8rem + 0.3vw, 1.125rem);
   --space-inline: clamp(0.75rem, 2vw, 2rem);
@@ -17,7 +17,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
   scroll-padding-top: 0;
 }
 
@@ -46,6 +46,11 @@ ul {
   margin: 0;
 }
 
+h2,
+h3 {
+  font-weight: 600;
+}
+
 ul {
   padding: 0;
 }
@@ -64,6 +69,6 @@ img {
 main > section {
   min-height: 100svh;
   scroll-snap-align: start;
-  scroll-snap-stop: normal;
+  scroll-snap-stop: always;
   padding: var(--size-header) var(--space-inline) 0;
 }

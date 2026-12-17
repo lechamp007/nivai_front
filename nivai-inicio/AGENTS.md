@@ -45,8 +45,10 @@ sus logos como imágenes, dentro de la misma lista, separados por la línea vert
 - Título "NIVAI": fuente de Adobe Fonts `"bc-civitas-inktrap", sans-serif`, peso 600.
   Se carga con `<link rel="stylesheet" href="https://use.typekit.net/pmm8myu.css">`
   en el `<head>`. No reemplazarla por otra fuente.
-- Menú y resto de textos: Inter (Google Fonts), peso Regular (400), tamaño base 18px
-  en el diseño de escritorio. Definir ambas familias como variables CSS
+- Menú y resto de textos en Space Grotesk (Google Fonts). Usar Regular (400)
+  para el menú y los párrafos, Medium (500) para etiquetas destacadas y
+  Semibold (600) para los títulos de sección y los nombres del equipo.
+  Mantener ambas familias como variables CSS
   (`--font-title`, `--font-body`).
 - El tamaño del título NO es fijo: usar `clamp()` para que sea gigante en escritorio
   y se reduzca bien en celular.
