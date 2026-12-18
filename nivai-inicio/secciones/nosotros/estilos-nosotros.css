@@ -78,6 +78,10 @@
   transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 
+.nosotros__boton[hidden] {
+  display: none;
+}
+
 .nosotros__boton:active {
   border-color: var(--color-text-menu);
   background-color: var(--color-text-menu);
