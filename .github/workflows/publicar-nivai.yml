@@ -1,0 +1,52 @@
+name: Publicar NIVAI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'nivai-inicio/**'
+      - '.github/workflows/publicar-nivai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nivai-produccion
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /nivai-inicio/
+            !**/[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+            !**/referencia-inicio.png
+
+      - name: Preparar los archivos públicos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir sitio
+          cd nivai-inicio
+          find index.html assets compartido secciones -type f \
+            ! -path '*/.*' ! -iname 'referencia-inicio.png' \
+            \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.png' \
+               -o -name '*.jpg' -o -name '*.webp' -o -name '*.svg' -o -name '*.mp4' \) \
+            -exec cp --parents -t ../sitio -- {} +
+          test -s ../sitio/index.html
+          test -z "$(find ../sitio -iname 'agents.md' -print -quit)"
+          find ../sitio -type f | sort
+
+      - name: Desplegar en Cloudflare Workers
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --name nivai --assets ./sitio --compatibility-date 2026-01-01
