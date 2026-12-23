@@ -35,6 +35,7 @@ jobs:
           set -euo pipefail
           mkdir sitio
           cd nivai-inicio
+          cp robots.txt sitemap.xml ../sitio/
           find index.html assets compartido secciones -type f \
             ! -path '*/.*' ! -iname 'referencia-inicio.png' \
             \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.png' \
